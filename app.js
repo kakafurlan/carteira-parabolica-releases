@@ -41,27 +41,6 @@
     if (copy && navigator.share) copy.textContent = "Enviar o link para mim";
   }
 
-  /* Abas Mac / Windows no passo a passo */
-  var tabs = [].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
-  function select(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { select(t, false); });
-    t.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      select(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
-    });
-  });
-  if (tabs.length) select(tabs[os === "windows" ? 1 : 0], false);
-
   /* Links sempre da versão mais nova publicada (se a consulta falhar, ficam os da versão escrita na página). */
   var REPO = "kakafurlan/carteira-parabolica-releases";
   var PREFIX = "https://github.com/" + REPO + "/releases/download/";
