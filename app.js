@@ -7,40 +7,6 @@
   var stair = document.querySelector(".stair");
   if (stair) setTimeout(function () { stair.classList.add("settled"); }, 4200);
 
-  /* Qual sistema está abrindo a página */
-  var ua = navigator.userAgent || "";
-  var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-  var touchMac = /Mac/i.test(plat) && navigator.maxTouchPoints > 1; // iPad se apresenta como Mac
-  var os = "outro";
-  if (/Android|iPhone|iPad|iPod/i.test(ua) || touchMac) os = "celular";
-  else if (/Win/i.test(plat) || /Windows/i.test(ua)) os = "windows";
-  else if (/Mac/i.test(plat) || /Mac OS X/i.test(ua)) os = "mac";
-  else if (/Linux/i.test(plat) || /Linux/i.test(ua)) os = "linux";
-
-  var mac = document.getElementById("dl-mac");
-  var win = document.getElementById("dl-win");
-  if (mac && win && os !== "celular") {
-    var first = os === "windows" ? win : mac;
-    first.classList.add("is-primary");
-    if (os === "windows") win.parentNode.insertBefore(win, mac);
-  }
-
-  if (os === "celular") {
-    var note = document.getElementById("mobile-note");
-    if (note) note.hidden = false;
-    var copy = document.getElementById("copy-link");
-    if (copy) copy.addEventListener("click", function () {
-      var url = location.origin + location.pathname;
-      var done = function () { copy.textContent = "Link copiado"; };
-      if (navigator.share) {
-        navigator.share({ title: "Stackr by Area Bitcoin", url: url }).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(done, function () {});
-      }
-    });
-    if (copy && navigator.share) copy.textContent = "Enviar o link para mim";
-  }
-
   /* Links sempre da versão mais nova publicada (se a consulta falhar, ficam os da versão escrita na página). */
   var REPO = "kakafurlan/carteira-parabolica-releases";
   var PREFIX = "https://github.com/" + REPO + "/releases/download/";
